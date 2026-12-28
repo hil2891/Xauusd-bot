@@ -8,8 +8,9 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 def send(msg):
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
-    requests.post(url, data={"chat_id": CHAT_ID, "text": msg, "parse_mode": "Markdown"})
-
+    r = requests.post(url, data={"chat_id": CHAT_ID, "text": msg, "parse_mode": "Markdown"})
+    print(f"TELEGRAM STATUS: {r.status_code} - {r.text[:300]}")
+    print(f"TOKEN existe? {bool(TOKEN)} CHAT_ID: {CHAT_ID}")
 def get_data():
     # Tenta primeiro o ouro à vista, igual tua corretora, se falhar usa o futuro
     for ticker in ["XAUUSD=X", "GC=F"]:
