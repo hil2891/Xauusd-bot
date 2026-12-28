@@ -65,7 +65,7 @@ def main():
     # Assim não perde se o GitHub atrasar
     found = False
     # iloc[-2] é a última fechada, -4 é 3 velas atrás
-    for idx in range(len(df)-4, len(df)-1):
+    for idx in range(len(df)-4, len(df)):
         prev = df.iloc[idx-1]
         curr = df.iloc[idx]
         k = float(curr['%K']); d = float(curr['%D'])
